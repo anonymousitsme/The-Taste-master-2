@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Taste Master — A premium café in Ludhiana offering artisan coffee, handcrafted teas, and exquisite desserts in a warm, luxurious atmosphere." />
+  <meta name="keywords" content="café Ludhiana, premium coffee, artisan café, The Taste Master, South City café" />
+  <meta property="og:title" content="The Taste Master — Premium Café, Ludhiana" />
+  <meta property="og:description" content="Where every sip tells a story. Visit us at SCO 7 & 8, Sukhmani Enclave, Canal Rd, Ludhiana." />
+  <title>The Taste Master — Premium Café, Ludhiana</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+    ========================================================= */
+    :root {
+      --espresso:    #1A0A00;
+      --deep-brown:  #2C1206;
+      --mid-brown:   #4A2410;
+      --warm-brown:  #7A3D1A;
+      --gold:        #C9973A;
+      --gold-light:  #E8B96A;
+      --cream:       #F5EDD6;
+      --cream-soft:  #FBF7F0;
+      --white:       #FFFFFF;
+      --glass-bg:    rgba(26, 10, 0, 0.55);
+      --glass-border:rgba(201, 151, 58, 0.25);
+      --shadow-gold: 0 8px 40px rgba(201, 151, 58, 0.18);
+      --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.55);
+      --transition:  0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-display:"Playfair Display", Georgia, serif;
+      --font-serif:  "Cormorant Garamond", Georgia, serif;
+      --font-body:   "Poppins", sans-serif;
+      --section-pad: clamp(5rem, 10vw, 9rem) clamp(1.2rem, 5vw, 5rem);
+      --radius-card: 1.25rem;
+      --max-w:       1280px;
+    }
+
+    /* =========================================================
+       RESET & BASE
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ul { list-style: none; }
+
+    ::selection { background: var(--gold); color: var(--espresso); }
+
+    /* =========================================================
+       SCROLL PROGRESS BAR
+    ========================================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* =========================================================
+       PAGE LOADER
+    ========================================================= */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 2rem;
+      animation: loader-pulse 1.6s ease-in-out infinite;
+    }
+
+    .loader-bar {
+      width: 220px;
+      height: 2px;
+      background: rgba(201, 151, 58, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 999px;
+      animation: loader-fill 1.8s ease-in-out forwards;
+    }
+
+    @keyframes loader-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes loader-fill {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem clamp(1.2rem, 5vw, 5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition), backdrop-filter var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(26, 10, 0, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-main {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-logo-sub {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      color: var(--cream);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.82;
+      position: relative;
+      transition: opacity var(--transition), color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-reserve-btn {
+      background: var(--gold);
+      color: var(--espresso) !important;
+      opacity: 1 !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition) !important;
+      box-shadow: 0 4px 20px rgba(201, 151, 58, 0.35);
+    }
+
+    .nav-reserve-btn:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201, 151, 58, 0.5) !important;
+    }
+
+    .nav-reserve-btn::after { display: none !important; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(320px, 85vw);
+      background: rgba(26, 10, 0, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 6rem 2.5rem 3rem;
+      flex-direction: column;
+      gap: 1.8rem;
+      border-left: 1px solid var(--glass-border);
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+    }
+
+    .nav-mobile.open {
+      display: flex;
+      transform: translateX(0);
+    }
+
+    .nav-mobile a {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--cream);
+      opacity: 0.85;
+      transition: color var(--transition), opacity var(--transition);
+    }
+
+    .nav-mobile a:hover { color: var(--gold); opacity: 1; }
+
+    /* =========================================================
+       FLOATING RESERVE BUTTON
+    ========================================================= */
+    #float-reserve {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(201, 151, 58, 0.45);
+      cursor: pointer;
+      z-index: 998;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: float-bob 3.5s ease-in-out infinite;
+      border: none;
+    }
+
+    #float-reserve:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 50px rgba(201, 151, 58, 0.6);
+      animation-play-state: paused;
+    }
+
+    @keyframes float-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* =========================================================
+       SECTION SHARED
+    ========================================================= */
+    .section { padding: var(--section-pad); }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-eyebrow::before, .section-eyebrow::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.68;
+      max-width: 56ch;
+      line-height: 1.8;
+    }
+
+    .center { text-align: center; }
+    .center .section-subtitle { margin: 0 auto; }
+    .center .section-eyebrow { justify-content: center; }
+
+    .gold { color: var(--gold); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+    .reveal-delay-4 { transition-delay: 0.46s; }
+
+    /* =========================================================
+       HERO SECTION
+    ========================================================= */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.08);
+      transition: transform 8s ease;
+      will-change: transform;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26, 10, 0, 0.87) 0%,
+        rgba(44, 18, 6, 0.72) 50%,
+        rgba(26, 10, 0, 0.6) 100%
+      );
+    }
+
+    /* Steam animation */
+    .hero-steam {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2rem;
+      pointer-events: none;
+    }
+
+    .steam-line {
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(to top, rgba(245, 237, 214, 0.12), transparent);
+      border-radius: 2px;
+      animation: steam-rise 3.5s ease-in-out infinite;
+    }
+
+    .steam-line:nth-child(2) { animation-delay: 0.8s; height: 60px; }
+    .steam-line:nth-child(3) { animation-delay: 1.6s; height: 100px; }
+
+    @keyframes steam-rise {
+      0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+      40%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-120px) scaleX(2.5); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.2rem, 5vw, 5rem);
+      padding-top: 6rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(201, 151, 58, 0.15);
+      border: 1px solid rgba(201, 151, 58, 0.35);
+      border-radius: 999px;
+      padding: 0.42rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(8px);
+      animation: fade-in-up 1s ease both;
+    }
+
+    .hero-badge i { font-size: 0.65rem; }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7.5vw, 7.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--cream-soft);
+      max-width: 14ch;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.6rem;
+      animation: fade-in-up 1s 0.2s ease both;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.75;
+      max-width: 50ch;
+      margin-bottom: 2.8rem;
+      line-height: 1.9;
+      animation: fade-in-up 1s 0.38s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: fade-in-up 1s 0.54s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 28px rgba(201, 151, 58, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(201, 151, 58, 0.55);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 237, 214, 0.35);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 151, 58, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fade-in-up 1s 1s ease both;
+      z-index: 2;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.45;
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 35px;
+      border: 1.5px solid rgba(245, 237, 214, 0.3);
+      border-radius: 999px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .scroll-wheel {
+      width: 3px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 999px;
+      animation: scroll-wheel 1.6s ease-in-out infinite;
+    }
+
+    @keyframes scroll-wheel {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      70% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       ABOUT SECTION
+    ========================================================= */
+    #about {
+      background: var(--deep-brown);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201, 151, 58, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      height: clamp(420px, 55vw, 620px);
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 72%;
+      height: 82%;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      transition: transform var(--transition);
+    }
+
+    .about-img-main:hover { transform: translateY(-8px) scale(1.01); }
+
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .about-img-main:hover img { transform: scale(1.04); }
+
+    .about-img-secondary {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%;
+      height: 58%;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      border: 3px solid var(--deep-brown);
+      transition: transform var(--transition);
+    }
+
+    .about-img-secondary:hover { transform: translateY(-6px); }
+
+    .about-img-secondary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .about-img-secondary:hover img { transform: scale(1.05); }
+
+    .about-stat-badge {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--gold);
+      color: var(--espresso);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 36px rgba(201, 151, 58, 0.45);
+      z-index: 5;
+      animation: pulse-badge 3s ease-in-out infinite;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 8px 36px rgba(201, 151, 58, 0.45); }
+      50%       { box-shadow: 0 8px 60px rgba(201, 151, 58, 0.7); }
+    }
+
+    .about-text { padding: 1rem 0; }
+
+    .about-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.28rem);
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.85;
+    }
+
+    .about-body {
+      font-size: 0.9rem;
+      color: var(--cream);
+      opacity: 0.72;
+      margin-bottom: 1.2rem;
+      line-height: 1.9;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(201, 151, 58, 0.12);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .pillar-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.18rem;
+    }
+
+    .pillar-text span {
+      font-size: 0.75rem;
+      color: var(--cream);
+      opacity: 0.55;
+    }
+
+    /* =========================================================
+       MENU SECTION
+    ========================================================= */
+    #menu {
+      background: var(--espresso);
+      position: relative;
+    }
+
+    #menu::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 80px;
+      background: var(--deep-brown);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .menu-header {
+      max-width: var(--max-w);
+      margin: 0 auto 3.5rem;
+    }
+
+    /* Tab bar */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+    }
+
+    .menu-tab {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      opacity: 0.7;
+    }
+
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--espresso);
+      opacity: 1;
+    }
+
+    .menu-panel {
+      display: none;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px) scale(1.012);
+      box-shadow: var(--shadow-gold), 0 30px 60px rgba(0,0,0,0.4);
+    }
+
+    .menu-card-img {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+
+    .menu-card-body { padding: 1.4rem; }
+
+    .menu-card-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .menu-card-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .menu-card-desc {
+      font-size: 0.78rem;
+      color: var(--cream);
+      opacity: 0.55;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .menu-add-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--espresso);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .menu-add-btn:hover { background: var(--gold-light); transform: scale(1.12); }
+
+    .menu-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--gold);
+      color: var(--espresso);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* =========================================================
+       WHY CHOOSE US SECTION
+    ========================================================= */
+    #why {
+      background: var(--deep-brown);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-grid {
+      max-width: var(--max-w);
+      margin: 3.5rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: rgba(26, 10, 0, 0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: 2.2rem 1.8rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      text-align: center;
+    }
+
+    .why-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-gold);
+      border-color: rgba(201, 151, 58, 0.5);
+    }
+
+    .why-icon {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(201,151,58,0.15), rgba(201,151,58,0.05));
+      border: 1px solid rgba(201, 151, 58, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.6rem;
+      color: var(--gold);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .why-card:hover .why-icon {
+      background: linear-gradient(135deg, rgba(201,151,58,0.28), rgba(201,151,58,0.1));
+      transform: scale(1.08) rotate(-5deg);
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.7rem;
+    }
+
+    .why-desc {
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.58;
+      line-height: 1.8;
+    }
+
+    /* =========================================================
+       GALLERY SECTION
+    ========================================================= */
+    #gallery {
+      background: var(--espresso);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      max-width: var(--max-w);
+      margin: 0 auto 3rem;
+    }
+
+    .gallery-masonry {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      columns: 4;
+      column-gap: 1rem;
+    }
+
+    @media (max-width: 1024px) { .gallery-masonry { columns: 3; } }
+    @media (max-width: 768px)  { .gallery-masonry { columns: 2; } }
+    @media (max-width: 480px)  { .gallery-masonry { columns: 1; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,10,0,0.8) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay-content { color: var(--cream); }
+
+    .gallery-overlay-content span {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .gallery-zoom-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0;
+      width: 48px; height: 48px;
+      background: rgba(201, 151, 58, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--espresso);
+      font-size: 1rem;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .gallery-item:hover .gallery-zoom-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 0, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9000;
+      padding: 2rem;
+      cursor: pointer;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-deep);
+      animation: lb-in 0.35s ease;
+      cursor: default;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px;
+      background: rgba(201,151,58,0.15);
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background var(--transition);
+    }
+
+    .lb-close:hover { background: var(--gold); color: var(--espresso); }
+
+    @keyframes lb-in {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* =========================================================
+       TESTIMONIALS SECTION
+    ========================================================= */
+    #testimonials {
+      background: var(--deep-brown);
+      overflow: hidden;
+    }
+
+    .testimonials-header {
+      max-width: var(--max-w);
+      margin: 0 auto 3rem;
+    }
+
+    .testimonials-carousel {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .testimonial-card {
+      flex: 0 0 calc(33.333% - 1rem);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: 2.2rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow var(--transition);
+    }
+
+    @media (max-width: 1024px) { .testimonial-card { flex: 0 0 calc(50% - 0.75rem); } }
+    @media (max-width: 640px)  { .testimonial-card { flex: 0 0 100%; } }
+
+    .testimonial-card:hover { box-shadow: var(--shadow-gold); }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.2rem;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.82;
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-quote::before { content: '\201C'; color: var(--gold); font-size: 1.5rem; line-height: 0.5; vertical-align: -0.4em; }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--glass-border);
+    }
+
+    .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cream);
+      display: block;
+    }
+
+    .author-role {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      justify-content: center;
+    }
+
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      font-size: 0.85rem;
+    }
+
+    .carousel-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--espresso);
+      transform: scale(1.08);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .carousel-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(245,237,214,0.25);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.4);
+    }
+
+    /* =========================================================
+       RESERVATION SECTION
+    ========================================================= */
+    #reservation {
+      background: var(--espresso);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #reservation::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .reservation-container {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reservation-form {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.5rem;
+      padding: clamp(2rem, 5vw, 4rem);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-deep);
+      margin-top: 3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.65;
+    }
+
+    .form-input {
+      background: rgba(26, 10, 0, 0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: 0.65rem;
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--cream);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input::placeholder { color: rgba(245,237,214,0.3); }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
+    }
+
+    .form-input option { background: var(--deep-brown); }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1.1rem;
+      border-radius: 0.65rem;
+      border: none;
+      cursor: pointer;
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 28px rgba(201, 151, 58, 0.4);
+    }
+
+    .form-submit:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 151, 58, 0.55);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--cream);
+      opacity: 0.4;
+      margin-top: 1.2rem;
+    }
+
+    /* =========================================================
+       LOCATION SECTION
+    ========================================================= */
+    #location {
+      background: var(--deep-brown);
+    }
+
+    .location-grid {
+      max-width: var(--max-w);
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .location-details { padding: 1rem 0; }
+
+    .location-info-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .location-info-block:last-child { border-bottom: none; }
+
+    .loc-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(201,151,58,0.1);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .loc-text strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.28rem;
+    }
+
+    .loc-text span, .loc-text a {
+      font-size: 0.88rem;
+      color: var(--cream);
+      opacity: 0.68;
+      line-height: 1.7;
+      transition: color var(--transition);
+    }
+
+    .loc-text a:hover { color: var(--gold); opacity: 1; }
+
+    .location-map {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      border: 1px solid var(--glass-border);
+      height: 440px;
+      position: relative;
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* "Open in Google Maps" overlay button */
+    .map-gmaps-btn {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      z-index: 10;
+      text-decoration: none;
+    }
+
+    .map-gmaps-btn:hover {
+      background: var(--gold-light);
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    }
+
+    /* =========================================================
+       CONTACT SECTION
+    ========================================================= */
+    #contact {
+      background: var(--espresso);
+      text-align: center;
+    }
+
+    .contact-grid {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .contact-icon {
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .contact-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card p, .contact-card a {
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.6;
+      line-height: 1.7;
+      transition: color var(--transition), opacity var(--transition);
+    }
+
+    .contact-card a:hover { color: var(--gold); opacity: 1; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .social-btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--espresso);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(201,151,58,0.4);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: var(--deep-brown);
+      border-top: 1px solid var(--glass-border);
+      padding: clamp(3rem, 6vw, 5.5rem) clamp(1.2rem, 5vw, 5rem) 2rem;
+    }
+
+    .footer-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .footer-brand {}
+
+    .footer-logo-main {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-logo-sub {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      color: var(--cream);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.55;
+      line-height: 1.75;
+      max-width: 32ch;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.55;
+      transition: color var(--transition), opacity var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--gold); opacity: 1; }
+
+    .footer-hours { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--cream);
+      opacity: 0.55;
+    }
+
+    .footer-hours li span:last-child { color: var(--gold); opacity: 1; font-weight: 500; }
+
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 3rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--cream);
+      opacity: 0.38;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.75rem;
+      color: var(--cream);
+      opacity: 0.38;
+      transition: opacity var(--transition), color var(--transition);
+    }
+
+    .footer-bottom-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* =========================================================
+       NOTIFICATION TOAST
+    ========================================================= */
+    #toast {
+      position: fixed;
+      bottom: 7rem;
+      right: 2rem;
+      background: var(--deep-brown);
+      border: 1px solid var(--glass-border);
+      border-radius: 0.85rem;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      z-index: 9000;
+      transform: translateX(120%);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      box-shadow: var(--shadow-deep);
+      max-width: 320px;
+    }
+
+    #toast.show { transform: translateX(0); opacity: 1; }
+
+    .toast-icon {
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .toast-text {
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    .toast-text strong { color: var(--gold); opacity: 1; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1100px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-images { height: 360px; margin-bottom: 2rem; }
+      .about-stat-badge { width: 82px; height: 82px; }
+      .about-stat-badge .stat-num { font-size: 1.3rem; }
+      .location-grid { grid-template-columns: 1fr; }
+      .location-map { height: 320px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    @media (max-width: 580px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; }
+      #float-reserve { bottom: 1.2rem; right: 1rem; font-size: 0.72rem; padding: 0.7rem 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Page Loader -->
+  <div id="loader" role="status" aria-label="Loading The Taste Master">
+    <div class="loader-logo">The Taste Master</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-label="Image preview" aria-modal="true">
+    <button class="lb-close" id="lb-close" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lb-img" src="" alt="Gallery preview" />
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><i class="fa-solid fa-circle-check"></i></span>
+    <span class="toast-text"><strong>Reservation Received!</strong><br>We'll confirm your table shortly.</span>
+  </div>
+
+  <!-- Floating Reserve Button -->
+  <button id="float-reserve" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})" aria-label="Reserve a table">
+    <i class="fa-solid fa-calendar-check"></i> &nbsp;Reserve Now
+  </button>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="The Taste Master home">
+      <span class="nav-logo-main">The Taste Master</span>
+      <span class="nav-logo-sub">Premium Café · Ludhiana</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#location">Find Us</a>
+      <a href="#reservation" class="nav-reserve-btn">Reserve a Table</a>
+    </div>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about"         onclick="closeMobileNav()">About</a>
+    <a href="#menu"          onclick="closeMobileNav()">Menu</a>
+    <a href="#gallery"       onclick="closeMobileNav()">Gallery</a>
+    <a href="#testimonials"  onclick="closeMobileNav()">Reviews</a>
+    <a href="#location"      onclick="closeMobileNav()">Find Us</a>
+    <a href="#reservation"   onclick="closeMobileNav()" style="color:var(--gold);">Reserve a Table</a>
+  </nav>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" aria-label="Welcome to The Taste Master">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-steam" aria-hidden="true">
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          Ludhiana's Premier Artisan Café
+        </div>
+
+        <h1 class="hero-headline">
+          Where Every Sip<br>Tells a <em>Story</em>
+        </h1>
+
+        <p class="hero-subline">
+          Hand-crafted coffees, rare single-origin teas, and<br>
+          indulgent pastries — served in a space designed for those<br>
+          who believe life deserves a finer cup.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#menu" class="btn-primary">
+            <i class="fa-solid fa-book-open"></i> Explore Our Menu
+          </a>
+          <a href="#reservation" class="btn-outline">
+            <i class="fa-regular fa-calendar"></i> Reserve a Table
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span>Scroll to discover</span>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section" aria-label="About The Taste Master">
+      <div class="about-grid">
+        <!-- Images -->
+        <div class="about-images reveal">
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=85&auto=format&fit=crop"
+              alt="Warm and inviting café interior at The Taste Master"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-img-secondary">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85&auto=format&fit=crop"
+              alt="Skilled barista preparing artisan coffee"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-stat-badge" aria-label="Serving guests since 2018">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Years of<br>Excellence</span>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text">
+          <p class="section-eyebrow reveal">Our Story</p>
+          <h2 class="section-title reveal reveal-delay-1">
+            Crafted with Passion,<br>Served with <span class="gold">Soul</span>
+          </h2>
+          <p class="about-lead reveal reveal-delay-2">
+            "A great cup of coffee is more than a beverage — it is a ritual, a conversation, and a moment of pure comfort."
+          </p>
+          <p class="about-body reveal reveal-delay-2">
+            The Taste Master was founded on a simple belief: that the people of Ludhiana deserve a café experience that rivals the finest in the world. Nestled in the heart of South City, we source only the highest-quality beans from award-winning farms across Ethiopia, Colombia, and India's Coorg region.
+          </p>
+          <p class="about-body reveal reveal-delay-3">
+            Our team of certified baristas blends science and artistry in every pour, steaming each cup to the precise temperature that unlocks its truest flavour. From our first espresso to our thousandth, the standard has never wavered.
+          </p>
+
+          <div class="about-pillars reveal reveal-delay-3">
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-seedling"></i></div>
+              <div class="pillar-text">
+                <strong>Ethically Sourced</strong>
+                <span>Direct-trade, sustainable beans</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-award"></i></div>
+              <div class="pillar-text">
+                <strong>Award-Winning Blends</strong>
+                <span>Recognised across Punjab</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-mug-hot"></i></div>
+              <div class="pillar-text">
+                <strong>Crafted to Order</strong>
+                <span>No shortcuts, ever</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-heart"></i></div>
+              <div class="pillar-text">
+                <strong>Warm Hospitality</strong>
+                <span>You are always home here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MENU ===================== -->
+    <section id="menu" class="section" aria-label="Our Signature Menu">
+      <div class="menu-header center">
+        <p class="section-eyebrow reveal">Signature Menu</p>
+        <h2 class="section-title reveal reveal-delay-1">
+          A Symphony of <span class="gold">Flavours</span>
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Every item on our menu is thoughtfully composed — from origin to cup — to deliver an experience your palate will remember.
+        </p>
+
+        <div class="menu-tabs reveal reveal-delay-3">
+          <button class="menu-tab active" onclick="switchTab('coffee', this)">Coffee</button>
+          <button class="menu-tab"        onclick="switchTab('tea', this)">Tea</button>
+          <button class="menu-tab"        onclick="switchTab('desserts', this)">Desserts</button>
+          <button class="menu-tab"        onclick="switchTab('snacks', this)">Snacks</button>
+        </div>
+      </div>
+
+      <!-- Coffee Panel -->
+      <div class="menu-panel active" id="panel-coffee">
+        <div class="menu-grid">
+
+          <article class="menu-card reveal">
+            <div class="menu-badge">Signature</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80&auto=format&fit=crop" alt="Taste Master Signature Espresso" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Espresso</p>
+              <h3 class="menu-card-name">Taste Master Signature Espresso</h3>
+              <p class="menu-card-desc">Double-shot blend of Ethiopian Yirgacheffe and Indian Monsooned Malabar, pulling rich crema with notes of dark chocolate and bergamot.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹220</span>
+                <button class="menu-add-btn" aria-label="Add Signature Espresso">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=600&q=80&auto=format&fit=crop" alt="Velvet Flat White" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Milk Coffee</p>
+              <h3 class="menu-card-name">Velvet Flat White</h3>
+              <p class="menu-card-desc">Silky microfoam steamed to 65°C, poured over a ristretto double shot. Smooth, bold, and unapologetically creamy.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹260</span>
+                <button class="menu-add-btn" aria-label="Add Velvet Flat White">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-badge">Best Seller</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1572286258217-40f3a33cd5a6?w=600&q=80&auto=format&fit=crop" alt="Golden Honey Cappuccino" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Cappuccino</p>
+              <h3 class="menu-card-name">Golden Honey Cappuccino</h3>
+              <p class="menu-card-desc">Classic cappuccino crowned with a generous drizzle of Himalayan forest honey and a dusting of single-origin cocoa powder.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹290</span>
+                <button class="menu-add-btn" aria-label="Add Golden Honey Cappuccino">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-3">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=600&q=80&auto=format&fit=crop" alt="Cold Brew Reserve" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Cold Brew</p>
+              <h3 class="menu-card-name">Cold Brew Reserve</h3>
+              <p class="menu-card-desc">Steeped for 18 hours at cold-room temperature, this concentrate is diluted to order over hand-chiselled clear ice. Extraordinarily smooth.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹320</span>
+                <button class="menu-add-btn" aria-label="Add Cold Brew Reserve">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="menu-badge">New</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=600&q=80&auto=format&fit=crop" alt="Iced Caramel Macchiato" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Iced Coffee</p>
+              <h3 class="menu-card-name">Iced Caramel Macchiato</h3>
+              <p class="menu-card-desc">Layers of vanilla syrup, cold whole milk, and freshly pulled espresso shots, finished with a generous caramel drizzle. A visual and sensory delight.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹310</span>
+                <button class="menu-add-btn" aria-label="Add Iced Caramel Macchiato">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600&q=80&auto=format&fit=crop" alt="Mocha Latte" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Mocha</p>
+              <h3 class="menu-card-name">Dark Roast Mocha Latte</h3>
+              <p class="menu-card-desc">Rich espresso meets Belgian dark chocolate sauce and velvety steamed milk, topped with a cloud of sweetened whipped cream and cocoa shavings.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹295</span>
+                <button class="menu-add-btn" aria-label="Add Dark Roast Mocha Latte">+</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Tea Panel -->
+      <div class="menu-panel" id="panel-tea">
+        <div class="menu-grid">
+
+          <article class="menu-card reveal">
+            <div class="menu-badge">Premium</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80&auto=format&fit=crop" alt="First Flush Darjeeling Tea" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Black Tea</p>
+              <h3 class="menu-card-name">First Flush Darjeeling</h3>
+              <p class="menu-card-desc">Delicate, muscatel-scented first-harvest leaves from the Makaibari estate. Brewed at precisely 90°C for three minutes in a porcelain pot.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹280</span>
+                <button class="menu-add-btn" aria-label="Add First Flush Darjeeling">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80&auto=format&fit=crop" alt="Saffron Masala Chai" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Spiced Tea</p>
+              <h3 class="menu-card-name">Royal Saffron Masala Chai</h3>
+              <p class="menu-card-desc">A luxurious twist on the classic — whole spices simmered with Assam tea leaves and finished with a precious pinch of Kashmiri saffron.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹200</span>
+                <button class="menu-add-btn" aria-label="Add Royal Saffron Masala Chai">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1536625737228-71ef01e17d41?w=600&q=80&auto=format&fit=crop" alt="Matcha Latte" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Matcha</p>
+              <h3 class="menu-card-name">Ceremonial Matcha Latte</h3>
+              <p class="menu-card-desc">Ceremonial-grade Japanese matcha whisked to a vibrant froth, blended with oat milk and a touch of organic agave nectar. Calming yet invigorating.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹310</span>
+                <button class="menu-add-btn" aria-label="Add Ceremonial Matcha Latte">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-3">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80&auto=format&fit=crop" alt="Rose Chamomile Bloom Tea" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Herbal Tea</p>
+              <h3 class="menu-card-name">Rose Chamomile Bloom</h3>
+              <p class="menu-card-desc">Dried chamomile blossoms with rose petals and a hint of lavender, served in a glass teapot to reveal a beautiful floral infusion as it steeps.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹240</span>
+                <button class="menu-add-btn" aria-label="Add Rose Chamomile Bloom">+</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Desserts Panel -->
+      <div class="menu-panel" id="panel-desserts">
+        <div class="menu-grid">
+
+          <article class="menu-card reveal">
+            <div class="menu-badge">Chef's Choice</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80&auto=format&fit=crop" alt="Belgian Dark Chocolate Tart" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Patisserie</p>
+              <h3 class="menu-card-name">Belgian Dark Chocolate Tart</h3>
+              <p class="menu-card-desc">Buttery shortcrust shell filled with 72% Valrhona ganache, finished with fleur de sel and a delicate gold-leaf garnish.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹380</span>
+                <button class="menu-add-btn" aria-label="Add Belgian Dark Chocolate Tart">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?w=600&q=80&auto=format&fit=crop" alt="Classic French Croissant" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Boulangerie</p>
+              <h3 class="menu-card-name">Classic Butter Croissant</h3>
+              <p class="menu-card-desc">Baked fresh each morning using 72-hour laminated dough with Normandy butter. Each fold creates sixty-four perfectly flaky layers.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹180</span>
+                <button class="menu-add-btn" aria-label="Add Classic Butter Croissant">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80&auto=format&fit=crop" alt="Tiramisu" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Italian Classic</p>
+              <h3 class="menu-card-name">Artisan Tiramisu</h3>
+              <p class="menu-card-desc">Authentic mascarpone cream layered with espresso-soaked Savoiardi biscuits, dusted with single-origin cocoa. Prepared in-house daily.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹350</span>
+                <button class="menu-add-btn" aria-label="Add Artisan Tiramisu">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-3">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80&auto=format&fit=crop" alt="Assorted Macarons" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">French Confections</p>
+              <h3 class="menu-card-name">Parisian Macarons (Set of 4)</h3>
+              <p class="menu-card-desc">Seasonal flavours made with blanched almond flour, aged egg whites, and handcrafted ganache fillings. Ask your server for today's selection.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹320</span>
+                <button class="menu-add-btn" aria-label="Add Parisian Macarons">+</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Snacks Panel -->
+      <div class="menu-panel" id="panel-snacks">
+        <div class="menu-grid">
+
+          <article class="menu-card reveal">
+            <div class="menu-badge">Popular</div>
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80&auto=format&fit=crop" alt="Avocado Toast" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Toast</p>
+              <h3 class="menu-card-name">Smashed Avocado Toast</h3>
+              <p class="menu-card-desc">Heirloom avocado on thick sourdough toast with cherry tomatoes, micro greens, chilli flakes, and a soft-poached free-range egg.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹340</span>
+                <button class="menu-add-btn" aria-label="Add Smashed Avocado Toast">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=80&auto=format&fit=crop" alt="Cheese and Charcuterie Board" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Sharing Board</p>
+              <h3 class="menu-card-name">Artisan Cheese Board</h3>
+              <p class="menu-card-desc">Curated selection of three imported and domestic cheeses, house-made chutney, wild honey, seeded crackers, and fresh seasonal grapes.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹620</span>
+                <button class="menu-add-btn" aria-label="Add Artisan Cheese Board">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80&auto=format&fit=crop" alt="Salad Bowl" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Light Meal</p>
+              <h3 class="menu-card-name">Mediterranean Grain Bowl</h3>
+              <p class="menu-card-desc">Warm quinoa and farro with roasted bell peppers, marinated feta, kalamata olives, and a za'atar-lemon dressing. Nourishing and vibrant.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹420</span>
+                <button class="menu-add-btn" aria-label="Add Mediterranean Grain Bowl">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-3">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&auto=format&fit=crop" alt="Gourmet Burger" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Café Burger</p>
+              <h3 class="menu-card-name">Taste Master Gourmet Burger</h3>
+              <p class="menu-card-desc">House-seasoned patty on a brioche bun with aged cheddar, caramelised onion jam, rocket, and our signature house sauce. Served with sea-salt fries.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹520</span>
+                <button class="menu-add-btn" aria-label="Add Taste Master Gourmet Burger">+</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section id="why" class="section" aria-label="Why Choose The Taste Master">
+      <div style="max-width:var(--max-w);margin:0 auto;">
+        <div class="center">
+          <p class="section-eyebrow reveal">The Difference</p>
+          <h2 class="section-title reveal reveal-delay-1">Why Guests <span class="gold">Choose Us</span></h2>
+          <p class="section-subtitle reveal reveal-delay-2">Every detail — from bean to cup, and table to door — is considered with the care it deserves.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <div class="why-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h3 class="why-title">Freshly Sourced Ingredients</h3>
+            <p class="why-desc">We partner directly with farms and estates that share our obsession with quality. Every ingredient is sourced fresh and seasonal, never frozen or compromised.</p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-1">
+            <div class="why-icon"><i class="fa-solid fa-medal"></i></div>
+            <h3 class="why-title">Certified Expert Baristas</h3>
+            <p class="why-desc">Our baristas train under SCA-certified programmes and continue honing their craft through monthly cupping sessions, latte art competitions, and origin travel.</p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-2">
+            <div class="why-icon"><i class="fa-solid fa-couch"></i></div>
+            <h3 class="why-title">A Truly Cosy Atmosphere</h3>
+            <p class="why-desc">Designed with warm lighting, natural wood accents, and thoughtfully chosen music — The Taste Master feels like home, only more comfortable.</p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-3">
+            <div class="why-icon"><i class="fa-solid fa-gem"></i></div>
+            <h3 class="why-title">Premium Personalised Service</h3>
+            <p class="why-desc">We take the time to learn your preferences. Every visit feels personal, attentive, and unhurried — because great hospitality should never be rushed.</p>
+          </div>
+
+          <div class="why-card reveal">
+            <div class="why-icon"><i class="fa-solid fa-wifi"></i></div>
+            <h3 class="why-title">Productivity-Ready Space</h3>
+            <p class="why-desc">High-speed Wi-Fi, ample power outlets, and quiet corners make The Taste Master the city's finest destination for work, meetings, and focused creativity.</p>
+          </div>
+
+          <div class="why-card reveal reveal-delay-1">
+            <div class="why-icon"><i class="fa-solid fa-earth-asia"></i></div>
+            <h3 class="why-title">Sustainably Committed</h3>
+            <p class="why-desc">From compostable packaging to zero food-waste practices and carbon-neutral delivery partners, sustainability is not a trend for us — it is a promise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALLERY ===================== -->
+    <section id="gallery" class="section" aria-label="Photo Gallery">
+      <div class="gallery-header center">
+        <p class="section-eyebrow reveal">Gallery</p>
+        <h2 class="section-title reveal reveal-delay-1">Moments at <span class="gold">The Taste Master</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2">A glimpse into our world of warmth, flavour, and connection.</p>
+      </div>
+
+      <div class="gallery-masonry reveal">
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80&auto=format&fit=crop" alt="Latte art close-up" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Latte Art</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80&auto=format&fit=crop" alt="Fresh coffee beans" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Single-Origin Beans</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1516743619420-154b70a65fea?w=600&q=80&auto=format&fit=crop" alt="Café interior" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Our Interior</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80&auto=format&fit=crop" alt="Espresso machine" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Our Espresso Machine</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" alt="Barista at work" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Our Barista Team</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80&auto=format&fit=crop" alt="Freshly baked pastries" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Fresh Pastries</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80&auto=format&fit=crop" alt="Outdoor café seating" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Outdoor Seating</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&auto=format&fit=crop" alt="Hot coffee cup" loading="lazy" />
+          <div class="gallery-overlay"><div class="gallery-overlay-content"><span>Morning Coffee</span></div></div>
+          <div class="gallery-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section id="testimonials" class="section" aria-label="Customer Testimonials">
+      <div class="testimonials-header center">
+        <p class="section-eyebrow reveal">Guest Reviews</p>
+        <h2 class="section-title reveal reveal-delay-1">Voices of Our <span class="gold">Community</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2">The greatest honour is when our guests return — and bring their loved ones with them.</p>
+      </div>
+
+      <div class="testimonials-carousel reveal">
+        <div class="testimonials-track" id="testimonials-track">
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">The Taste Master is Ludhiana's best-kept secret. Their espresso rivals anything I have had in Mumbai or Delhi. The atmosphere is warm, unhurried, and genuinely elegant.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop&facepad=2" alt="Arjun Mehta" loading="lazy" />
+              </div>
+              <div>
+                <span class="author-name">Arjun Mehta</span>
+                <span class="author-role">Architect · Ludhiana</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">I come here every Saturday morning with my novel, and the staff already know my order before I sit down. That is exactly what a neighbourhood café should feel like — personal and perfect.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop&facepad=2" alt="Priya Sharma" loading="lazy" />
+              </div>
+              <div>
+                <span class="author-name">Priya Sharma</span>
+                <span class="author-role">Author · Ludhiana</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">We hosted a client breakfast here and the impression it created was extraordinary. Impeccable service, beautiful plating, and coffee that my clients are still talking about weeks later.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&auto=format&fit=crop&facepad=2" alt="Vikram Singh" loading="lazy" />
+              </div>
+              <div>
+                <span class="author-name">Vikram Singh</span>
+                <span class="author-role">Entrepreneur · Chandigarh</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">The Belgian Dark Chocolate Tart paired with a cold brew — that combination alone is worth every rupee. The dessert menu here is genuinely world-class. I am obsessed.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&auto=format&fit=crop&facepad=2" alt="Neha Kapoor" loading="lazy" />
+              </div>
+              <div>
+                <span class="author-name">Neha Kapoor</span>
+                <span class="author-role">Food Blogger · Amritsar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">The Taste Master has completely changed my morning routine. I used to dread Mondays — now I actually look forward to them because of this place. Say that about any other café in the city.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&facepad=2" alt="Rahul Grover" loading="lazy" />
+              </div>
+              <div>
+                <span class="author-name">Rahul Grover</span>
+                <span class="author-role">Software Engineer · Ludhiana</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="carousel-controls" aria-label="Testimonial navigation">
+          <button class="carousel-btn" id="carousel-prev" aria-label="Previous testimonial">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="carousel-dots" id="carousel-dots" aria-label="Testimonial indicators"></div>
+          <button class="carousel-btn" id="carousel-next" aria-label="Next testimonial">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESERVATION ===================== -->
+    <section id="reservation" class="section" aria-label="Reserve a Table">
+      <div class="reservation-container">
+        <div class="center">
+          <p class="section-eyebrow reveal">Book Your Visit</p>
+          <h2 class="section-title reveal reveal-delay-1">Reserve <span class="gold">Your Table</span></h2>
+          <p class="section-subtitle reveal reveal-delay-2">
+            Whether it is a quiet morning for one or a celebration for many, we will have your table ready, your cup prepared, and your experience perfected.
+          </p>
+        </div>
+
+        <form class="reservation-form reveal" id="reservation-form" aria-label="Table reservation form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="res-name">Full Name</label>
+              <input class="form-input" type="text" id="res-name" name="name" placeholder="Your full name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-phone">Phone Number</label>
+              <input class="form-input" type="tel" id="res-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="res-email">Email Address</label>
+              <input class="form-input" type="email" id="res-email" name="email" placeholder="yourname@email.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-date">Preferred Date</label>
+              <input class="form-input" type="date" id="res-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-time">Preferred Time</label>
+              <select class="form-input" id="res-time" name="time" required>
+                <option value="" disabled selected>Select a time</option>
+                <option>08:00 AM</option>
+                <option>09:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>01:00 PM</option>
+                <option>02:00 PM</option>
+                <option>03:00 PM</option>
+                <option>04:00 PM</option>
+                <option>05:00 PM</option>
+                <option>06:00 PM</option>
+                <option>07:00 PM</option>
+                <option>08:00 PM</option>
+                <option>09:00 PM</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="res-guests">Number of Guests</label>
+              <select class="form-input" id="res-guests" name="guests" required>
+                <option value="" disabled selected>Select number of guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5 Guests</option>
+                <option>6 Guests</option>
+                <option>7 – 10 Guests</option>
+                <option>More than 10 Guests (Private Event)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit">
+            <i class="fa-solid fa-calendar-check" style="margin-right:0.5rem;"></i>
+            Confirm My Reservation
+          </button>
+          <p class="form-note">We will send a confirmation to your email within 30 minutes. For same-day bookings, please call us directly.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== LOCATION ===================== -->
+    <section id="location" class="section" aria-label="Our Location">
+      <div style="max-width:var(--max-w);margin:0 auto;">
+        <div class="center">
+          <p class="section-eyebrow reveal">Find Us</p>
+          <h2 class="section-title reveal reveal-delay-1">Come <span class="gold">Visit Us</span></h2>
+          <p class="section-subtitle reveal reveal-delay-2">Conveniently located in the heart of South City, Ludhiana — where great coffee and warm company await you.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-details reveal">
+            <div class="location-info-block">
+              <div class="loc-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="loc-text">
+                <strong>Address</strong>
+                <span>SCO. 7 & 8, Sukhmani Enclave,<br>Canal Rd, South City,<br>Barewal Awana, Ludhiana,<br>Punjab 141012, India</span>
+              </div>
+            </div>
+            <div class="location-info-block">
+              <div class="loc-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="loc-text">
+                <strong>Opening Hours</strong>
+                <span>Monday – Friday: 8:00 AM – 10:00 PM<br>Saturday – Sunday: 8:00 AM – 11:00 PM</span>
+              </div>
+            </div>
+            <div class="location-info-block">
+              <div class="loc-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="loc-text">
+                <strong>Phone</strong>
+                <a href="tel:+911234567890">+91 12345 67890</a>
+              </div>
+            </div>
+            <div class="location-info-block">
+              <div class="loc-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="loc-text">
+                <strong>Email</strong>
+                <a href="mailto:hello@thetastemaster.in">hello@thetastemaster.in</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-map reveal reveal-delay-1">
+            <!-- OpenStreetMap embed — no API key needed, never blocked by browsers -->
+            <iframe
+              title="The Taste Master location map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=75.8250%2C30.8820%2C75.8450%2C30.8960&layer=mapnik&marker=30.8890%2C75.8350"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              style="width:100%;height:100%;border:none;display:block;filter:sepia(30%) contrast(1.1) brightness(0.88);"
+            ></iframe>
+            <!-- Google Maps direct-link button overlaid at the bottom -->
+            <a
+              href="https://maps.google.com/?q=SCO+7+%26+8,+Sukhmani+Enclave,+Canal+Rd,+South+City,+Barewal+Awana,+Ludhiana,+Punjab+141012"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-gmaps-btn"
+              aria-label="Open location in Google Maps"
+            >
+              <i class="fa-solid fa-diamond-turn-right"></i>
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section" aria-label="Contact Us">
+      <p class="section-eyebrow reveal" style="justify-content:center;">Get in Touch</p>
+      <h2 class="section-title reveal reveal-delay-1">We Would <span class="gold">Love to Hear</span> From You</h2>
+      <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto;">Questions, feedback, or private event enquiries — our team is always happy to assist.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <h4>Call Us</h4>
+          <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+          <p style="margin-top:0.3rem;font-size:0.72rem;">Mon – Sun · 8 AM – 10 PM</p>
+        </div>
+        <div class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <h4>Email Us</h4>
+          <p><a href="mailto:hello@thetastemaster.in">hello@thetastemaster.in</a></p>
+          <p style="margin-top:0.3rem;font-size:0.72rem;">Response within 4 hours</p>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h4>Visit Us</h4>
+          <p>SCO. 7 & 8, Sukhmani Enclave,<br>Canal Rd, Ludhiana 141012</p>
+        </div>
+        <div class="contact-card reveal reveal-delay-3">
+          <div class="contact-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+          <h4>Private Events</h4>
+          <p><a href="mailto:events@thetastemaster.in">events@thetastemaster.in</a></p>
+          <p style="margin-top:0.3rem;font-size:0.72rem;">Birthdays · Corporates · More</p>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Follow us on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="Follow us on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" aria-label="Follow us on Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="Connect on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="Watch us on YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo-main">The Taste Master</span>
+        <span class="footer-logo-sub">Premium Café · Ludhiana</span>
+        <p class="footer-tagline">Where every sip tells a story, and every visit becomes a memory worth savouring.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Opening Hours</h4>
+        <ul class="footer-hours">
+          <li><span>Mon – Fri</span><span>8 AM – 10 PM</span></li>
+          <li><span>Saturday</span><span>8 AM – 11 PM</span></li>
+          <li><span>Sunday</span><span>8 AM – 11 PM</span></li>
+          <li><span>Holidays</span><span>9 AM – 9 PM</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Find Us</h4>
+        <p style="font-size:0.82rem;color:var(--cream);opacity:0.55;line-height:1.85;">
+          SCO. 7 & 8, Sukhmani Enclave,<br>
+          Canal Rd, South City,<br>
+          Barewal Awana, Ludhiana,<br>
+          Punjab 141012, India
+        </p>
+        <div class="social-links" style="justify-content:flex-start;margin-top:1.5rem;">
+          <a href="#" class="social-btn" aria-label="Instagram" style="width:36px;height:36px;font-size:0.85rem;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook" style="width:36px;height:36px;font-size:0.85rem;"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter" style="width:36px;height:36px;font-size:0.85rem;"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 The Taste Master. All rights reserved. Crafted with care in Ludhiana, Punjab.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /* --------------------------------------------------------
+       PAGE LOADER
+    -------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        document.getElementById('hero-bg').classList.add('loaded');
+      }, 1900);
+    });
+
+    /* --------------------------------------------------------
+       SCROLL PROGRESS BAR
+    -------------------------------------------------------- */
+    window.addEventListener('scroll', () => {
+      const scrollTop    = window.scrollY;
+      const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
+      const progress     = (scrollTop / docHeight) * 100;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    }, { passive: true });
+
+    /* --------------------------------------------------------
+       STICKY NAVBAR
+    -------------------------------------------------------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* --------------------------------------------------------
+       MOBILE NAVIGATION
+    -------------------------------------------------------- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* Close mobile nav when clicking outside */
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.contains(e.target) && !hamburger.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    /* --------------------------------------------------------
+       SCROLL REVEAL
+    -------------------------------------------------------- */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* --------------------------------------------------------
+       MENU TABS
+    -------------------------------------------------------- */
+    function switchTab(name, btn) {
+      /* Hide all panels */
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+
+      /* Show selected */
+      document.getElementById('panel-' + name).classList.add('active');
+      btn.classList.add('active');
+
+      /* Re-trigger reveal on new cards */
+      document.querySelectorAll('#panel-' + name + ' .reveal').forEach(el => {
+        el.classList.remove('visible');
+        revealObserver.observe(el);
+      });
+    }
+
+    /* --------------------------------------------------------
+       GALLERY LIGHTBOX
+    -------------------------------------------------------- */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg    = document.getElementById('lb-img');
+
+    function openLightbox(item) {
+      const src = item.querySelector('img').src;
+      const alt = item.querySelector('img').alt;
+      lbImg.src = src;
+      lbImg.alt = alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* --------------------------------------------------------
+       TESTIMONIALS CAROUSEL
+    -------------------------------------------------------- */
+    (function initCarousel() {
+      const track       = document.getElementById('testimonials-track');
+      const dotsWrapper = document.getElementById('carousel-dots');
+      const cards       = track.querySelectorAll('.testimonial-card');
+      let current       = 0;
+      let perView;
+      let total;
+
+      function getPerView() {
+        return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+      }
+
+      function buildDots() {
+        dotsWrapper.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'Go to testimonial set ' + (i + 1));
+          dot.addEventListener('click', () => goTo(i));
+          dotsWrapper.appendChild(dot);
+        }
+      }
+
+      function update() {
+        perView = getPerView();
+        total   = Math.max(1, cards.length - perView + 1);
+        if (current >= total) current = total - 1;
+
+        /* Card width including gap */
+        const gap       = 24; /* px — matches the 1.5rem gap */
+        const cardWidth = (track.parentElement.offsetWidth - gap * (perView - 1)) / perView;
+
+        /* Apply width to all cards */
+        cards.forEach(c => { c.style.flex = `0 0 ${cardWidth}px`; });
+
+        const offset = current * (cardWidth + gap);
+        track.style.transform = `translateX(-${offset}px)`;
+
+        buildDots();
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(index, total - 1));
+        update();
+        dotsWrapper.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      document.getElementById('carousel-prev').addEventListener('click', () => {
+        goTo(current - 1);
+      });
+
+      document.getElementById('carousel-next').addEventListener('click', () => {
+        goTo((current + 1) % total);
+      });
+
+      /* Auto-advance */
+      let autoPlay = setInterval(() => goTo((current + 1) % total), 5200);
+
+      track.addEventListener('mouseenter',  () => clearInterval(autoPlay));
+      track.addEventListener('mouseleave',  () => {
+        autoPlay = setInterval(() => goTo((current + 1) % total), 5200);
+      });
+
+      /* Swipe support */
+      let startX = 0;
+      track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend',   (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
+      });
+
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    })();
+
+    /* --------------------------------------------------------
+       RESERVATION FORM
+    -------------------------------------------------------- */
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+
+      /* Scroll feedback */
+      this.querySelectorAll('.form-input').forEach(i => i.value = '');
+
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    });
+
+    /* Set minimum date to today */
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('res-date');
+    if (dateInput) dateInput.min = today;
+
+    /* --------------------------------------------------------
+       PARALLAX (lightweight, disabled on mobile)
+    -------------------------------------------------------- */
+    if (window.innerWidth > 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const heroBg = document.getElementById('hero-bg');
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        if (scrolled < window.innerHeight * 1.5) {
+          heroBg.style.transform = `translateY(${scrolled * 0.35}px)`;
+        }
+      }, { passive: true });
+    }
+
+    /* --------------------------------------------------------
+       ACTIVE NAV LINK on scroll
+    -------------------------------------------------------- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a:not(.nav-reserve-btn)');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.style.color = 'var(--gold)';
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    /* --------------------------------------------------------
+       SMOOTH ANCHOR SCROLL with navbar offset
+    -------------------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = navbar.offsetHeight + 16;
+        const top    = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+  </script>
+</body>
+</html>
